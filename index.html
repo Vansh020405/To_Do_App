@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fastodo - Modern To-Do App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <span class="logo"><i class="fas fa-bolt"></i> Fastodo</span>
+        </div>
+        <nav class="list-nav">
+            <h2 class="sidebar-title">My Lists</h2>
+            <ul id="listCollection" class="list-collection"></ul>
+            <button id="addListBtn" class="sidebar-add-list"><i class="fas fa-plus"></i> New List</button>
+        </nav>
+        <div class="sidebar-bottom">
+            <button class="sidebar-settings" aria-label="Settings"><i class="fas fa-gear"></i></button>
+        </div>
+    </aside>
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="main-header">
+            <div class="date-greeting">
+                <div class="main-date" id="mainDate"></div>
+                <div class="main-greeting" id="mainGreeting"></div>
+            </div>
+            <div class="main-theme-toggle">
+                <button id="themeToggle" class="icon-btn" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+            </div>
+        </header>
+        <section class="todo-input-section">
+            <form id="quickAddForm" autocomplete="off">
+                <input type="text" id="quickAddInput" placeholder="Add Todo" maxlength="100" required>
+                <button type="submit" class="btn primary"><i class="fas fa-plus"></i></button>
+            </form>
+        </section>
+        <section id="groupedTasks" class="grouped-tasks" aria-live="polite"></section>
+    </main>
+    <!-- Right Sidebar -->
+    <aside class="rightbar">
+        <div class="calendar-section">
+            <div id="calendarHeader" class="calendar-header"></div>
+            <div id="calendar" class="calendar"></div>
+            <button id="showAllBtn" class="btn secondary small">Show All</button>
+        </div>
+        <div class="sort-section">
+            <h3>Sort Method</h3>
+            <div class="sort-options">
+                <button class="sort-btn" data-sort="none">None</button>
+                <button class="sort-btn" data-sort="date">Date</button>
+                <button class="sort-btn" data-sort="tag">Tag</button>
+                <button class="sort-btn" data-sort="name">Name</button>
+                <button class="sort-btn" data-sort="priority">Priority</button>
+            </div>
+        </div>
+    </aside>
+</div>
+<!-- Modal for editing/adding tasks -->
+<div id="modalOverlay" class="modal-overlay" tabindex="-1" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <form id="taskForm" autocomplete="off">
+            <h2 id="modalTitle">Add Task</h2>
+            <label>
+                Title
+                <input type="text" id="taskTitle" name="title" required maxlength="100" autocomplete="off">
+            </label>
+            <label>
+                Description
+                <textarea id="taskDescription" name="description" rows="2" maxlength="300"></textarea>
+            </label>
+            <label>
+                Due Date
+                <input type="datetime-local" id="dueDate" name="dueDate">
+            </label>
+            <label>
+                Tags (comma separated)
+                <input type="text" id="tags" name="tags" maxlength="100">
+            </label>
+            <div class="modal-actions">
+                <button type="submit" class="btn primary">Save</button>
+                <button type="button" id="cancelModal" class="btn secondary">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
